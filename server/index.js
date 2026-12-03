@@ -21,10 +21,11 @@ const sessionCookieName = 'portfolio_session'
 const loginAttempts = new Map()
 const maxLoginAttempts = 8
 const loginWindowMs = 10 * 60 * 1000
-const cvDirectory = resolve(here, '../data/uploads')
+const dataDirectory = process.env.VERCEL ? '/tmp/portfolio-data' : resolve(here, '../data')
+const cvDirectory = resolve(dataDirectory, 'uploads')
 const cvPath = resolve(cvDirectory, 'cv.pdf')
 const maxCvSize = 10 * 1024 * 1024
-const projectImagesDirectory = resolve(here, '../data/project-images')
+const projectImagesDirectory = resolve(dataDirectory, 'project-images')
 const maxProjectImageSize = 8 * 1024 * 1024
 
 app.disable('x-powered-by')
@@ -297,6 +298,12 @@ app.use((error, _request, response, _next) => {
   response.status(500).json({ error: 'An unexpected server error occurred.' })
 })
 
-app.listen(port, host, () => {
-  console.log(`Portfolio API listening on http://localhost:${port}`)
-})
+// Vercel imports the Express app as a serverless function; local development
+// still starts the standalone HTTP server.
+if (!process.env.VERCEL) {
+  app.listen(port, host, () => {
+    console.log(`Portfolio API listening on http://localhost:${port}`)
+  })
+}
+
+export default app

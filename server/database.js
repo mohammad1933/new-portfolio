@@ -7,7 +7,9 @@ import { fileURLToPath } from 'node:url'
 import { defaultPortfolio } from '../src/data/defaultPortfolio.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const databasePath = process.env.DATABASE_PATH || resolve(here, '../data/portfolio.sqlite')
+const databasePath = process.env.DATABASE_PATH || (process.env.VERCEL
+  ? '/tmp/portfolio.sqlite'
+  : resolve(here, '../data/portfolio.sqlite'))
 mkdirSync(dirname(databasePath), { recursive: true })
 
 export const db = new Database(databasePath)
