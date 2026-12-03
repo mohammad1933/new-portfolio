@@ -33,6 +33,7 @@ function Header({ profile }) {
         </a>
         <nav aria-label="Primary navigation" className="hidden items-center gap-gutter-xl lg:flex">
           {navLinks.map(([label, href], index) => <a key={label} href={href} className={`font-label text-label-lg transition-colors duration-state-change hover:text-accent ${index === 0 ? 'text-on-surface' : 'text-on-surface-variant'}`}>{label}</a>)}
+          <Link to="/admin" className="font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:text-accent">Dashboard</Link>
         </nav>
         <div className="flex items-center gap-gutter-sm">
           {profile.cvUrl && <a href="/api/cv" download className="hidden items-center justify-center gap-gutter-sm rounded-sm border border-outline bg-surface-container-low px-gutter-md py-gutter-sm font-label text-label-lg text-on-surface transition-colors duration-state-change hover:border-accent hover:bg-surface-container hover:text-accent lg:inline-flex"><Icon>download</Icon><span>Download CV</span></a>}
@@ -41,6 +42,7 @@ function Header({ profile }) {
       </div>
       {menuOpen && <nav aria-label="Mobile navigation" className="flex flex-col gap-gutter-md border-t border-outline bg-surface-container-low px-page-margin py-gutter-lg lg:hidden">
         {navLinks.map(([label, href]) => <a key={label} href={href} className="py-gutter-xs font-label text-label-lg text-on-surface-variant transition-colors hover:text-accent" onClick={() => setMenuOpen(false)}>{label}</a>)}
+        <Link to="/admin" className="py-gutter-xs font-label text-label-lg text-on-surface-variant transition-colors hover:text-accent" onClick={() => setMenuOpen(false)}>Dashboard</Link>
         {profile.cvUrl && <a href="/api/cv" download className="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm rounded-sm border border-outline bg-surface-container px-gutter-md py-gutter-sm font-label text-label-lg text-on-surface" onClick={() => setMenuOpen(false)}><Icon>download</Icon><span>Download CV</span></a>}
       </nav>}
     </header>
